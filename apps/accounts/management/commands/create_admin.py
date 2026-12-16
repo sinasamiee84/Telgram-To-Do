@@ -19,4 +19,5 @@ class Command(BaseCommand):
             User.objects.create_superuser(username=username, email=email, password=password)
             self.stdout.write(self.style.SUCCESS(f"سوپریوزر '{username}' با موفقیت ساخته شد."))
         else:
-            self.stdout.write(self.style.INFO(f"سوپریوزر '{username}' از قبل وجود دارد."))
+            self.stdout.write(f"سوپریوزر '{username}' از قبل وجود دارد.")
+
