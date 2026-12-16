@@ -1,0 +1,17 @@
+# Django Core & REST
+django>=5.0,<6.0
+djangorestframework
+django-filter
+
+# Environment variables & DB (حیاتی برای رندر و فایل .env)
+django-environ
+dj-database-url
+psycopg2-binary
+
+# Telegram Bot
+pyTelegramBotAPI
+django-unfold
+
+# Production Web Server (برای اجرای جنگو روی رندر)
+gunicorn
+
