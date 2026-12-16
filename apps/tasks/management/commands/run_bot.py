@@ -150,7 +150,7 @@ def list_tasks(message):
             )
     except Exception as e:
         print(f"Error in list_tasks: {e}")
-        bot.reply_to(message, "خطایی در بارگذاری لیست کارها رخ داد.")
+        bot.reply_to(message, f"❌ خطای دریافت لیست:\n<code>{html.escape(str(e))}</code>", parse_mode="HTML")
 
 
 @bot.callback_query_handler(func=lambda call: call.data.startswith('done_'))
@@ -235,7 +235,7 @@ def handle_quick_add_task(message):
         bot.reply_to(message, response_text, parse_mode="HTML")
     except Exception as e:
         print(f"Error in quick_add: {e}")
-        bot.reply_to(message, "مشکلی در ذخیره کار پیش آمد. لطفاً دوباره امتحان کنید.")
+        bot.reply_to(message, f"❌ خطای دیتابیس:\n<code>{html.escape(str(e))}</code>", parse_mode="HTML")
 
 
 class Command(BaseCommand):
