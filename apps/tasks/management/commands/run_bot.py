@@ -2,8 +2,8 @@ import re
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from telebot import TeleBot, types
-from accounts.models import User
-from tasks.models import Task, Category
+from apps.accounts.models import User
+from apps.tasks.models import Task, Category
 
 bot = TeleBot(settings.TELEGRAM_BOT_TOKEN)
 
