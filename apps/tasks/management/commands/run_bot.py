@@ -34,8 +34,8 @@ def get_user_by_chat_id(chat_id, username=None):
 
 
 def format_task_card(task):
-    """قالب‌بندی امن و زیبای نمایش هر تسک با فرار دادن کاراکترهای خاص HTML"""
-    status_icon = "✅" if task.is_completed else "⏳"
+    """قالب‌بندی امن و زیبای نمایش هر تسک"""
+    status_icon = "✅" if task.is_done else "⏳"
     priority_icons = {
         'low': '🟢 کم',
         'medium': '🟡 متوسط',
@@ -81,7 +81,7 @@ def send_welcome(message):
             "📂 /categories - دیدن دسته‌بندی‌ها\n"
             "ℹ️ /help - راهنمای ساخت کار پیشرفته\n\n"
             "✨ برای ثبت کار سریع: فقط متن کار رو بفرست!\n"
-            "مثلاً: <code>مطالعه فصل سوم #دانشگاه !فوری</code>"
+            "مثلاً: <code>خواندن منطق cart در پروژه samieioptic #برنامه_نویسی !فوری</code>"
         )
         bot.reply_to(message, welcome_text, parse_mode="HTML")
     except Exception as e:
@@ -115,7 +115,7 @@ def list_categories(message):
 
         text = "📂 <b>دسته‌بندی‌های شما:</b>\n\n"
         for cat in categories:
-            count = Task.objects.filter(category=cat, is_completed=False).count()
+            count = Task.objects.filter(category=cat, is_done=False).count()
             text += f"• <b>{html.escape(cat.name)}</b> (کارهای فعال: {count})\n"
 
         bot.reply_to(message, text, parse_mode="HTML")
@@ -128,10 +128,10 @@ def list_categories(message):
 def list_tasks(message):
     try:
         user = get_user_by_chat_id(message.chat.id)
-        tasks = Task.objects.filter(user=user, is_completed=False).order_by('-created_at')
+        tasks = Task.objects.filter(user=user, is_done=False).order_by('-created_at')
 
         if not tasks.exists():
-            bot.reply_to(message, "🎉 هیچ کار باز و انجام‌نشده‌ای نداری! برای ثبت کار، متنش رو برام بفرست.")
+            bot.reply_to(message, "🎉 هیچ کار باز و انجام‌نشده‌ای نداری! برای ثبت کار جدید فقط متنش رو برام بفرست.")
             return
 
         bot.send_message(message.chat.id, f"📋 <b>لیست کارهای در انتظار ({tasks.count()} مورد):</b>", parse_mode="HTML")
@@ -158,7 +158,7 @@ def handle_done_task(call):
     task_id = int(call.data.split('_')[1])
     try:
         task = Task.objects.get(id=task_id)
-        task.is_completed = True
+        task.is_done = True
         task.save()
         bot.edit_message_text(
             chat_id=call.message.chat.id,
